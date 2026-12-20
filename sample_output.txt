@@ -1,0 +1,61 @@
+
+======================================================================
+Scenario 1: Start Treatment Course - Aisha Khan (insured, complex)
+======================================================================
+Step 3  course created: TC-0001 [Standard] Aisha Khan - PLANNED, 0 item(s), estimate None, paid by Bupa Global
+Step 4  printed history:
+        Medical history: Aisha Khan
+        ---------------------------
+        2024-03-14  Consultation    Knee pain - referred for X-ray
+        2024-03-20  Medicine        Reaction to penicillin recorded
+        2025-10-02  Vaccination     Influenza vaccine
+Step 5  allergies: ['penicillin']
+E3      team: ['Dr Sarah Patel', 'Mr James Clarke', 'Dr Priya Nair']
+E2      OCL pre 'NoAllergyConflict' violated in StandardCourse::add_item
+Step 7  items: 4, item total GBP 3397.80
+Step 9  estimate GBP 3718.19 via InsurancePayment (Bupa Global)
+Step 11 status ACTIVE, agreed GBP 3718.19
+Step 12 notifications sent: 4
+
+======================================================================
+Scenario 2: New client (E1) who rejects the first estimate (E6)
+======================================================================
+E1      registered Client(CL-0001, Tom Reed)
+Step 9  estimate GBP 220.00
+E6      rejected - status PLANNED; practitioner revises the items
+Step 9  new estimate GBP 135.00
+Step 11 status ACTIVE
+
+======================================================================
+Scenario 3: Bridge pattern - 3 course types x 2 payment methods
+======================================================================
+Course type       Payment method           Items    Extras    Charge
+Standard          SelfFundedPayment      3300.00      0.00   3300.00
+Standard          InsurancePayment       3300.00      0.00   3620.00
+Long-term         SelfFundedPayment      3300.00      0.00   3300.00
+Long-term         InsurancePayment       3300.00      0.00   3620.00
+External service  SelfFundedPayment      3300.00    450.00   3750.00
+External service  InsurancePayment       3300.00    450.00   4070.00
+
+======================================================================
+Scenario 4: Long-term course - edit, cancel and restart (restart fee)
+======================================================================
+Repeat prescriptions produced: 1 (issued 1/5)
+Edited by client - new end date 2027-07-24
+Cancelled - status CANCELLED, reason: Client moving abroad
+Restarted - status ACTIVE, restart fee GBP 150.00, charge now GBP 321.10
+
+======================================================================
+Scenario 5: Referral to another hospital (E4) and the Site Manager's list
+======================================================================
+Estimate with provider charge: GBP 850.00
+Incoming referral created TC-0005 for Ben Ali
+
+Helen Brooks requests the full list of treatment courses:
+  TC-0001 [Standard] Aisha Khan - ACTIVE, 4 item(s), estimate 3718.19, paid by Bupa Global
+  TC-0002 [Standard] Tom Reed - ACTIVE, 1 item(s), estimate 135.0, paid by Tom Reed
+  TC-0003 [Long-term] John Smith - ACTIVE, 2 item(s), estimate 171.1, paid by John Smith
+  TC-0004 [External service] Maria Lopez - ACTIVE, 1 item(s), estimate 850.0, paid by Maria Lopez
+  TC-0005 [External service] Ben Ali - PLANNED, 0 item(s), estimate None, paid by Ben Ali
+
+Warnings logged: ['TC-0001: client is allergic to penicillin', 'ALLERGY WARNING TC-0001: Amoxicillin 500mg refused', 'TC-0004: client is allergic to ibuprofen, latex']
